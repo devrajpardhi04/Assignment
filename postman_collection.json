@@ -1,0 +1,187 @@
+{
+    "info": {
+      "name": "Payments Reporting API",
+      "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+      {
+        "name": "Auth",
+        "item": [
+          {
+            "name": "Login",
+            "request": {
+              "method": "POST",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": {
+                "mode": "raw",
+                "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"password123\"\n}"
+              },
+              "url": {
+                "raw": "{{base_url}}/api/auth/login",
+                "host": ["{{base_url}}"],
+                "path": ["api", "auth", "login"]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "Admin",
+        "item": [
+          {
+            "name": "Get Dashboard Metrics",
+            "request": {
+              "method": "GET",
+              "header": [
+                {
+                  "key": "Authorization",
+                  "value": "Bearer {{token}}"
+                }
+              ],
+              "url": {
+                "raw": "{{base_url}}/api/admin/dashboard-metrics?startDate=2025-01-01&endDate=2025-12-31",
+                "host": ["{{base_url}}"],
+                "path": ["api", "admin", "dashboard-metrics"],
+                "query": [
+                  {
+                    "key": "startDate",
+                    "value": "2025-01-01"
+                  },
+                  {
+                    "key": "endDate",
+                    "value": "2025-12-31"
+                  },
+                  {
+                    "key": "schoolId",
+                    "value": "1",
+                    "disabled": true
+                  },
+                  {
+                    "key": "grade",
+                    "value": "Grade 10",
+                    "disabled": true
+                  },
+                  {
+                    "key": "paymentMethod",
+                    "value": "upi",
+                    "disabled": true
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "name": "Get Transactions",
+            "request": {
+              "method": "GET",
+              "header": [
+                {
+                  "key": "Authorization",
+                  "value": "Bearer {{token}}"
+                }
+              ],
+              "url": {
+                "raw": "{{base_url}}/api/admin/transactions?page=1&limit=50",
+                "host": ["{{base_url}}"],
+                "path": ["api", "admin", "transactions"],
+                "query": [
+                  {
+                    "key": "page",
+                    "value": "1"
+                  },
+                  {
+                    "key": "limit",
+                    "value": "50"
+                  },
+                  {
+                    "key": "startDate",
+                    "value": "2025-01-01",
+                    "disabled": true
+                  },
+                  {
+                    "key": "status",
+                    "value": "success",
+                    "disabled": true
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "name": "Get Transaction Detail",
+            "request": {
+              "method": "GET",
+              "header": [
+                {
+                  "key": "Authorization",
+                  "value": "Bearer {{token}}"
+                }
+              ],
+              "url": {
+                "raw": "{{base_url}}/api/admin/transactions/123",
+                "host": ["{{base_url}}"],
+                "path": ["api", "admin", "transactions", "123"]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "Developer",
+        "item": [
+          {
+            "name": "Get Failed Transactions",
+            "request": {
+              "method": "GET",
+              "header": [
+                {
+                  "key": "Authorization",
+                  "value": "Bearer {{token}}"
+                }
+              ],
+              "url": {
+                "raw": "{{base_url}}/api/developer/failed-transactions?page=1&limit=50",
+                "host": ["{{base_url}}"],
+                "path": ["api", "developer", "failed-transactions"],
+                "query": [
+                  {
+                    "key": "page",
+                    "value": "1"
+                  },
+                  {
+                    "key": "limit",
+                    "value": "50"
+                  },
+                  {
+                    "key": "startDate",
+                    "value": "2025-01-01",
+                    "disabled": true
+                  },
+                  {
+                    "key": "paymentMethod",
+                    "value": "card",
+                    "disabled": true
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "variable": [
+      {
+        "key": "base_url",
+        "value": "http://localhost:3000"
+      },
+      {
+        "key": "token",
+        "value": "your-jwt-token-here"
+      }
+    ]
+  }
