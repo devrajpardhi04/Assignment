@@ -212,3 +212,4 @@ git grep -i "password\|secret\|api_key" -- ':!*.md' ':!*.example'
 
 Once you've completed these steps, your project is ready to be pushed to GitHub. All essential files are in place, and sensitive information is properly excluded.
 
+
